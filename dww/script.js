@@ -1,8 +1,8 @@
 // ------------------ ADAFRUIT IO CONNECTION ------------------
 
 // Replace with your Adafruit IO credentials
-const USERNAME = "kaname";
-const AIO_KEY = "aio_kJKk516tiR4WhJAVb8ylEROHA6Oq";
+const USERNAME = "id";
+const AIO_KEY = "password";
 
 // Initialize the connection
 const io = new AdafruitIO(USERNAME, AIO_KEY);
