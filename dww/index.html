@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Page 3 — Plant Cards (Add Modal)</title>
+
+  <!-- external CSS -->
+  <link rel="stylesheet" href="style.css">
+  
+
+  <!-- Lucide icons (CDN) --> 
+ <script src="https://cdn.jsdelivr.net/gh/methio/adafruitIO-class@latest/index.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.260.0/dist/lucide.min.js"></script>
+  <script src="script.js" defer></script>
+</head>
+
+
+<body>
+  <main class="wrap" role="main">
+    <header class="header">
+      <h1>Plants</h1>
+    </header>
+
+    <!-- cards container (initially empty per option C) -->
+    <section class="cards" id="cards"></section>
+
+      <div class="add-row">
+        <button id="add-card-btn" class="add-button" type="button">+ Add Plants</button>
+      </div>
+      
+
+  </main>
+  
+
+  <!-- Modal: Add / Edit -->
+  <div id="add-modal" class="modal hidden" role="dialog" aria-hidden="true">
+    <div class="modal-inner" role="document" aria-label="Add Plant">
+      <button class="modal-close" id="modal-close" aria-label="Close">✕</button>
+
+      <h2 class="modal-title">Add Plant</h2>
+
+      <label class="modal-label">NAME</label>
+      <input id="modal-name" class="modal-name-input" type="text" placeholder="Plant name" maxlength="60" />
+
+      <label class="modal-label">PICTURE</label>
+      <div class="modal-picture-area" id="modal-picture-area">
+        <div class="modal-plus-wrap" id="modal-plus-wrap" tabindex="0" role="button" aria-label="Select picture">
+          <i data-lucide="plus-circle" class="icon-plus" aria-hidden="true"></i>
+        </div>
+        <input type="file" id="modal-file-input" accept="image/*" class="hidden" />
+      </div>
+
+      <div class="modal-actions">
+        <button id="modal-save" class="modal-save">Save</button>
+        <button class="modal-delete" style="margin-left:10px;">Delete</button>
+      </div>
+    </div>
+  </div>
+
+
+
+ <p id="moistmoist" style="text-align:center; margin-top:10px;">--</p>
+
+</body>
+</html>

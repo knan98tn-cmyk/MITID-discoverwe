@@ -1,0 +1,256 @@
+
+
+/* fonts */
+@import url("https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Aboreto&display=swap");
+
+:root{
+  --device-w: 390px;
+  --card-w: 324px;
+  --card-h: 169px;
+  --card-radius: 14px;
+  --card-padding: 14px;
+  --shadow-1: 0 8px 24px rgba(0,0,0,0.18);
+}
+
+/* base page */
+html,body{height:100%;margin:0;font-family:"Aboreto",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;}
+body{
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  padding:22px 0;
+  background: url("bg2.png") center/cover no-repeat fixed;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* wrapper */
+.wrap{
+  width:var(--device-w);
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  align-items:center;
+  box-sizing:border-box;
+  padding:6px;
+}
+
+/* header */
+.header{ width:100%; padding:0 6px; box-sizing:border-box; }
+.header h1{ margin:0; font-size:20px; color:#033; }
+.header .info{ margin:0; font-size:13px; color:#222; }
+
+/* cards container */
+.cards{ width:100%; display:flex; flex-direction:column; gap:12px; align-items:center; box-sizing:border-box; }
+
+/* card */
+.card{
+  width:var(--card-w);
+  height:var(--card-h);
+  border-radius:var(--card-radius);
+  box-shadow:var(--shadow-1);
+  padding:var(--card-padding);
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  cursor:pointer;
+  transition: transform .12s ease, box-shadow .12s ease;
+  box-sizing:border-box;
+  color:#111;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.03), rgba(0,0,0,0.02)); /* fallback */
+}
+.card:active{ transform: translateY(2px); }
+
+/* left photo */
+.card-left{ width:88px; display:flex; align-items:center; justify-content:center; }
+.photo-circle{
+  width:72px; height:72px; border-radius:50%;
+  background: rgba(255,255,255,0.06);
+  display:flex; align-items:center; justify-content:center;
+  overflow:hidden;
+  border: 2px solid rgba(255,255,255,0.06);
+}
+.photo-circle img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+/* small card icon size: 24x24 */
+.photo-circle .icon-image{ width:24px; height:24px; stroke: rgba(255,255,255,0.95); fill:none; }
+
+/* body */
+.card-body{ flex:1 1 auto; display:flex; flex-direction:column; gap:10px; }
+
+/* title */
+.title{
+  font-family:"Alfa Slab One", serif;
+  font-size:20px;
+  color: #fff;
+  outline:none;
+  margin:0;
+  line-height:1;
+}
+.title[contenteditable="true"]{ box-shadow: inset 0 0 0 2px rgba(255,255,255,0.12); }
+
+/* metrics (Moisture on first row, Light below) */
+.metrics{ display:flex; flex-direction:column; gap:8px; align-items:flex-start; }
+.metric{ display:flex; align-items:center; gap:8px; color:inherit; font-weight:700; font-size:13px; }
+.metric-label{ min-width:72px; color:inherit; opacity:0.95; }
+.metric-value{ display:flex; align-items:center; gap:8px; }
+
+/* inputs */
+.metric-input{
+  width:68px;
+  padding:6px 8px;
+  border-radius:8px;
+  border: none;
+  background: rgba(255,255,255,0.9);
+  font-weight:700;
+  text-align:center;
+  font-size:14px;
+  box-sizing:border-box;
+}
+
+/* icons */
+.icon-droplet, .icon-sun { width:18px; height:18px; stroke-width:1.6; }
+
+/* Add button */
+.add-row{ width:100%; display:flex; justify-content:center; padding:10px 0 18px; box-sizing:border-box; }
+.add-button{
+  width:var(--card-w);
+  height:48px;
+  border-radius:10px;
+  background:#157D18;
+  border:none;
+  color:#fff;
+  font-family:"Alfa Slab One", serif;
+  font-size:32px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  box-shadow:0 8px 22px rgba(0,0,0,0.18);
+}
+
+/* initial gradients for types (fallback) */
+.type-1{ background: linear-gradient(to bottom, #EFAF55, #A61313); color:#fff; }
+.type-2{ background: linear-gradient(to bottom, #FFFB8D, #D89D81); color:#111; }
+.type-3{ background: linear-gradient(to bottom, #BEE0FF, #C7FEAA); color:#111; }
+
+/* -------------------------------Modal stylessize: 313 x 573, white bg, corner radius 30------------------------------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: rgba(0,0,0,0.36);
+  z-index: 1200;
+}
+.modal.hidden { display: none; }
+
+.modal-inner {
+  width: 313px;
+  height: 573px;
+  background: #ffffff;
+  border-radius: 30px;
+  padding: 18px;
+  box-sizing: border-box;
+  position: relative;
+  display:flex;
+  flex-direction:column;
+  gap: 12px;
+  align-items: center;
+  overflow: auto;
+}
+
+/* close button */
+.modal-close{
+  position:absolute;
+  right:12px;
+  top:12px;
+  background:transparent;
+  border:none;
+  font-size:18px;
+  cursor:pointer;
+}
+
+/* modal title */
+.modal-title{
+  margin: 6px 0 0 0;
+  font-size:18px;
+  color:#033;
+}
+
+/* labels */
+.modal-label{
+  width:100%;
+  margin-top:8px;
+  font-size:12px;
+  color:#333;
+  font-weight:700;
+  padding-left:6px;
+  box-sizing:border-box;
+}
+
+/* name input */
+.modal-name-input{
+  width:218px;
+  height:42px;
+  border-radius:30px;
+  background:#d9d9d9;
+  border:none;
+  padding:8px 12px;
+  font-size:16px;
+  box-sizing:border-box;
+  outline:none;
+}
+
+/* picture area */
+.modal-picture-area{
+  width:218px;
+  height:218px;
+  border-radius:12px;
+  background:#d9d9d9;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+  margin-top:6px;
+}
+
+/* plus icon inside modal: 63x63 */
+.modal-plus-wrap{ width:63px; height:63px; display:flex; align-items:center; justify-content:center; cursor:pointer; }
+.modal .icon-plus{ width:63px; height:63px; stroke-width:1.8; color:#333; }
+
+/* preview image */
+.modal-preview{ width:218px; height:218px; object-fit:cover; display:block; }
+
+/* Save and delete button area */
+.modal-actions{ width:100%; display:flex; justify-content:center; margin-top:8px; }
+.modal-save{
+  width:200px;
+  height:44px;
+  border-radius:10px;
+  background:#157D18;
+  color:#fff;
+  border:none;
+  font-size:16px;
+  cursor:pointer;
+}
+.modal-delete{
+  width:200px;
+  height:44px;
+  border-radius:10px;
+  background:#D11A2A; 
+  color:#fff;
+  border:none;
+  font-size:16px;
+  cursor:pointer;
+}
+
+/* hidden helper */
+.hidden{ display:none !important; }
+
+@media (max-width:380px){
+  :root{ --device-w:360px; --card-w:300px; --card-h:160px; }
+  .modal-inner{ transform: scale(0.95); }
+}
